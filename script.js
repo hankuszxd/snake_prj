@@ -23,7 +23,7 @@ function gameLoop() {
         drawFood();
         moveSnake();
         checkCollision();
-        gameTimeoutId = setTimeout(gameLoop, 100);
+        gameTimeoutId = setTimeout(gameLoop, 125); // adjust the speed of the game here, comfortable is 125
     }
 }
 
@@ -79,11 +79,19 @@ function placeFood() {
     };
 }
 
-document.addEventListener('keydown', e => {
-    if (e.key === "ArrowUp" && direction.y !== 1) direction = { x: 0, y: -1};
-    if (e.key === "ArrowDown" && direction.y !== -1) direction = { x: 0, y: 1};
-    if (e.key === "ArrowLeft" && direction.x !== 1) direction = { x: -1, y: 0};
-    if (e.key === "ArrowRight" && direction.x !== -1) direction = { x: 1, y: 0};
+document.addEventListener('keydown', e => { 
+    if (e.key === "ArrowUp" && direction.y !== 1) {
+        direction = { x: 0, y: -1};
+    }
+    if (e.key === "ArrowDown" && direction.y !== -1) {
+        direction = { x: 0, y: 1};
+    }
+    if (e.key === "ArrowLeft" && direction.x !== 1) {
+        direction = { x: -1, y: 0};
+    }
+    if (e.key === "ArrowRight" && direction.x !== -1) {
+        direction = { x: 1, y: 0};
+    }
 });
 
 
